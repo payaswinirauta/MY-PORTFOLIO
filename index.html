@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payaswini Rauta — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cyan:#00f5ff;
+  --purple:#bf00ff;
+  --green:#00ff88;
+  --pink:#ff0080;
+  --amber:#ffb700;
+  --bg:#020409;
+  --card:rgba(255,255,255,0.025);
+  --card-hover:rgba(255,255,255,0.05);
+  --border:rgba(0,245,255,0.15);
+  --text:#e8f0ff;
+  --muted:#7a8599;
+  --display:'Orbitron',monospace;
+  --body:'Syne',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;line-height:1.6}
+
+/* BG EFFECTS */
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.025) 1px,transparent 1px);background-size:70px 70px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:orb 10s ease-in-out infinite}
+.o1{width:500px;height:500px;background:rgba(0,245,255,0.055);top:-150px;left:-150px;animation-delay:0s}
+.o2{width:400px;height:400px;background:rgba(191,0,255,0.055);top:35%;right:-100px;animation-delay:4s}
+.o3{width:450px;height:450px;background:rgba(0,255,136,0.035);bottom:5%;left:25%;animation-delay:7s}
+@keyframes orb{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-35px)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(2,4,9,0.85);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,245,255,0.08)}
+.logo{font-family:var(--display);font-size:16px;font-weight:700;color:var(--cyan);letter-spacing:3px;text-shadow:0 0 20px rgba(0,245,255,0.4);text-decoration:none}
+.navlinks{display:flex;gap:28px}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);transition:color .3s}
+.navlinks a:hover{color:var(--cyan)}
+.nav-cta{padding:8px 20px;border-radius:6px;background:var(--cyan);color:#000;font-size:12px;font-weight:700;text-decoration:none;font-family:var(--mono);letter-spacing:1px;transition:all .3s}
+.nav-cta:hover{box-shadow:0 0 25px rgba(0,245,255,0.5)}
+
+/* ALL SECTIONS */
+section{position:relative;z-index:1}
+.container{max-width:1100px;margin:0 auto;padding:0 40px}
+.sec{padding:110px 0}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:80px 40px 60px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:100px;border:1px solid rgba(0,255,136,0.35);background:rgba(0,255,136,0.06);font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:1.5px;margin-bottom:36px;animation:fd .8s ease both}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-name{font-family:var(--display);font-size:clamp(40px,7vw,90px);font-weight:900;line-height:1.05;margin-bottom:12px;background:linear-gradient(140deg,#fff 0%,var(--cyan) 45%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fu .9s ease .2s both}
+.hero-role{font-family:var(--mono);font-size:clamp(12px,1.5vw,16px);color:var(--cyan);letter-spacing:4px;text-transform:uppercase;margin-bottom:8px;animation:fu .9s ease .35s both}
+.hero-college{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:28px;animation:fu .9s ease .45s both}
+.hero-desc{max-width:580px;font-size:16px;line-height:1.75;color:var(--muted);margin-bottom:44px;animation:fu .9s ease .55s both}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fu .9s ease .7s both}
+.btn-c{padding:13px 30px;border-radius:8px;font-family:var(--body);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:8px;background:var(--cyan);color:#000;letter-spacing:.5px}
+.btn-c:hover{box-shadow:0 0 35px rgba(0,245,255,0.55);transform:translateY(-2px)}
+.btn-o{padding:13px 30px;border-radius:8px;font-family:var(--body);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.18);letter-spacing:.5px}
+.btn-o:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 20px rgba(0,245,255,0.12);transform:translateY(-2px)}
+.socials{display:flex;gap:14px;margin-top:52px;justify-content:center;flex-wrap:wrap;animation:fu .9s ease .85s both}
+.sc{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:100px;border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.025);color:var(--muted);text-decoration:none;font-size:12px;font-family:var(--mono);transition:all .3s}
+.sc:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,255,0.06);box-shadow:0 0 15px rgba(0,245,255,0.12)}
+.sc svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
+.scroll-ind{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:10px;font-family:var(--mono);letter-spacing:2px;animation:fu 1s ease 1.1s both}
+.sl{width:1px;height:38px;background:linear-gradient(to bottom,var(--cyan),transparent);animation:sl 2s ease-in-out infinite}
+@keyframes sl{0%{opacity:1;transform:scaleY(1);transform-origin:top}100%{opacity:0;transform:scaleY(0);transform-origin:top}}
+
+/* SECTION HEADER */
+.sh{text-align:center;margin-bottom:70px}
+.stag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;opacity:.75}
+.stitle{font-family:var(--display);font-size:clamp(26px,4vw,42px);font-weight:700;color:var(--text)}
+.sline{width:56px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,var(--cyan),var(--purple));box-shadow:0 0 12px rgba(0,245,255,0.45)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:14px;font-size:15px}
+.about-text p strong{color:var(--text)}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.astat{padding:20px;border-radius:12px;border:1px solid rgba(0,245,255,0.1);background:rgba(0,245,255,0.025);text-align:center}
+.asnum{font-family:var(--display);font-size:26px;font-weight:700;color:var(--cyan);text-shadow:0 0 18px rgba(0,245,255,0.35)}
+.aslabel{font-size:11px;color:var(--muted);margin-top:4px;font-family:var(--mono);letter-spacing:1px}
+.avatar-wrap{position:relative}
+.avatar{width:100%;aspect-ratio:1;border-radius:20px;border:1px solid rgba(0,245,255,0.18);background:linear-gradient(135deg,rgba(0,245,255,0.04),rgba(191,0,255,0.04));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.av-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(0,245,255,0.07);filter:blur(50px);top:50%;left:50%;transform:translate(-50%,-50%)}
+.av-init{font-family:var(--display);font-size:90px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+.fb{position:absolute;padding:8px 14px;border-radius:8px;border:1px solid rgba(0,245,255,0.3);background:rgba(2,4,9,0.92);font-family:var(--mono);font-size:11px;color:var(--cyan);backdrop-filter:blur(12px);white-space:nowrap;z-index:5}
+.fb1{top:-12px;right:-18px;animation:f1 4s ease-in-out infinite}
+.fb2{bottom:18px;left:-26px;animation:f2 5.5s ease-in-out infinite;color:var(--green);border-color:rgba(0,255,136,0.3)}
+.fb3{top:42%;right:-32px;animation:f1 6.5s ease-in-out infinite 1s;color:var(--purple);border-color:rgba(191,0,255,0.3)}
+@keyframes f1{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes f2{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+
+/* TECH STACK */
+.tc{font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;opacity:.6}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-bottom:36px}
+.tc-card{padding:18px 14px;border-radius:12px;text-align:center;border:1px solid rgba(255,255,255,0.06);background:var(--card);transition:all .3s;cursor:default}
+.tc-card:hover{border-color:var(--cyan);background:rgba(0,245,255,0.04);transform:translateY(-5px);box-shadow:0 8px 30px rgba(0,245,255,0.1)}
+.tc-icon{font-size:26px;margin-bottom:8px}
+.tc-name{font-size:11px;font-family:var(--mono);color:var(--muted);font-weight:500}
+
+/* PROJECTS */
+.pj-grid{display:flex;flex-direction:column;gap:28px}
+.pj{border-radius:18px;border:1px solid rgba(255,255,255,0.07);background:var(--card);overflow:hidden;transition:all .3s;position:relative}
+.pj:hover{border-color:rgba(0,245,255,0.22);box-shadow:0 0 50px rgba(0,245,255,0.06);transform:translateY(-2px)}
+.pj-inner{display:grid;grid-template-columns:1fr 1.15fr;min-height:280px}
+.pj-info{padding:38px;display:flex;flex-direction:column;justify-content:space-between}
+.pj-num{font-family:var(--display);font-size:10px;color:var(--cyan);letter-spacing:4px;opacity:.55;margin-bottom:10px}
+.pj-name{font-family:var(--display);font-size:21px;font-weight:700;margin-bottom:12px;color:var(--text);line-height:1.2}
+.pj-desc{color:var(--muted);font-size:14px;line-height:1.75;flex:1;margin-bottom:18px}
+.pj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.ptag{padding:4px 10px;border-radius:6px;font-size:11px;font-family:var(--mono);border:1px solid rgba(0,245,255,0.22);color:var(--cyan);background:rgba(0,245,255,0.04)}
+.pj-links{display:flex;gap:16px}
+.plink{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-family:var(--mono);color:var(--muted);text-decoration:none;transition:color .3s;cursor:pointer}
+.plink:hover{color:var(--cyan)}
+.pj-screen{background:linear-gradient(135deg,rgba(0,245,255,0.03),rgba(191,0,255,0.03));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-left:1px solid rgba(255,255,255,0.06)}
+.mockup{width:88%;height:80%;border-radius:10px;border:1px solid rgba(0,245,255,0.14);background:rgba(0,0,0,0.5);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 50px rgba(0,245,255,0.07)}
+.mbar{height:28px;background:rgba(0,0,0,0.7);border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;padding:0 10px;gap:6px;flex-shrink:0}
+.d{width:8px;height:8px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+.mbody{flex:1;padding:10px;display:flex;gap:8px;overflow:hidden}
+.mside{width:22%;background:rgba(0,245,255,0.04);border-radius:6px;padding:8px;flex-shrink:0}
+.mmain{flex:1;display:flex;flex-direction:column;gap:6px}
+.mr{height:12px;border-radius:4px;background:rgba(255,255,255,0.06)}
+.mr.a{background:rgba(0,245,255,0.18);width:55%}
+.mr.sm{height:7px;width:75%}
+.mchart{flex:1;border-radius:6px;background:linear-gradient(180deg,rgba(0,245,255,0.07),rgba(0,245,255,0.015));display:flex;align-items:flex-end;padding:6px;gap:3px}
+.bar{border-radius:2px 2px 0 0;background:rgba(0,245,255,0.3);flex:1}
+
+/* NC = Neon Corner */
+.nc{position:absolute;width:55px;height:55px;pointer-events:none;opacity:.35}
+.nc-tl{top:16px;left:16px;border-top:1px solid var(--cyan);border-left:1px solid var(--cyan)}
+.nc-tr{top:16px;right:16px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan)}
+.nc-bl{bottom:16px;left:16px;border-bottom:1px solid var(--cyan);border-left:1px solid var(--cyan)}
+.nc-br{bottom:16px;right:16px;border-bottom:1px solid var(--cyan);border-right:1px solid var(--cyan)}
+
+/* DASHBOARDS */
+.db-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.db-card{border-radius:14px;border:1px solid rgba(255,165,0,0.15);background:rgba(255,165,0,0.025);overflow:hidden;transition:all .3s;position:relative}
+.db-card:hover{border-color:rgba(255,183,0,0.4);box-shadow:0 0 40px rgba(255,183,0,0.08);transform:translateY(-3px)}
+.db-screen{height:180px;background:linear-gradient(135deg,rgba(255,183,0,0.06),rgba(191,0,255,0.04));display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,183,0,0.1)}
+.db-info{padding:20px 22px}
+.db-title{font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.db-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.db-tags{display:flex;gap:7px;flex-wrap:wrap}
+.dbtag{padding:3px 9px;border-radius:5px;font-size:10px;font-family:var(--mono);border:1px solid rgba(255,183,0,0.3);color:var(--amber);background:rgba(255,183,0,0.05)}
+.db-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:var(--mono);color:var(--amber);text-decoration:none;margin-top:12px;transition:color .3s}
+.db-link:hover{color:#fff}
+/* Power BI mockup inside db */
+.pbi-mock{width:90%;height:80%;border-radius:8px;border:1px solid rgba(255,183,0,0.2);background:rgba(0,0,0,0.4);display:flex;flex-direction:column;overflow:hidden}
+.pbi-top{height:26px;background:rgba(255,183,0,0.08);border-bottom:1px solid rgba(255,183,0,0.1);display:flex;align-items:center;padding:0 10px;gap:6px;flex-shrink:0}
+.pbi-title-text{font-family:var(--mono);font-size:9px;color:rgba(255,183,0,0.5);letter-spacing:1px}
+.pbi-body{flex:1;padding:8px;display:flex;gap:6px}
+.pbi-left{flex:1;display:flex;flex-direction:column;gap:5px}
+.pbi-row{height:10px;border-radius:3px;background:rgba(255,183,0,0.12)}
+.pbi-row.g{background:rgba(0,255,136,0.15);width:70%}
+.pbi-chart{flex:1;display:flex;align-items:flex-end;gap:3px;padding:4px}
+.pbi-bar{border-radius:2px 2px 0 0;background:rgba(255,183,0,0.35);flex:1}
+.pbi-right{width:38%;border-radius:6px;background:rgba(255,183,0,0.04);display:flex;align-items:center;justify-content:center}
+.pbi-donut{width:60px;height:60px;border-radius:50%;border:8px solid transparent;border-top-color:rgba(255,183,0,0.5);border-right-color:rgba(191,0,255,0.4);border-bottom-color:rgba(0,255,136,0.4);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* EXPERIENCE / TIMELINE */
+.exp-tl{position:relative;padding-left:30px}
+.exp-tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--cyan),transparent)}
+.exp-item{position:relative;margin-bottom:44px}
+.exp-item::before{content:'';position:absolute;left:-35px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.exp-date{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:1px;margin-bottom:6px}
+.exp-role{font-size:18px;font-weight:700;margin-bottom:4px}
+.exp-company{font-size:13px;color:var(--purple);font-family:var(--mono);margin-bottom:10px}
+.exp-desc{color:var(--muted);font-size:14px;line-height:1.75}
+
+/* CONTACT */
+.contact-wrap{max-width:720px;margin:0 auto}
+.contact-card{padding:52px;border-radius:22px;border:1px solid rgba(0,245,255,0.14);background:linear-gradient(135deg,rgba(0,245,255,0.025),rgba(191,0,255,0.025));text-align:center;position:relative;overflow:hidden}
+.contact-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(0,245,255,0.025),transparent,rgba(191,0,255,0.025),transparent);animation:spin2 12s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.cc{position:relative;z-index:1}
+.contact-sub{color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto}
+.clinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cl{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;font-size:12px;font-family:var(--mono);text-decoration:none;transition:all .3s;letter-spacing:.5px;cursor:pointer}
+.cl-c{border:1px solid rgba(0,245,255,0.3);color:var(--cyan);background:rgba(0,245,255,0.05)}
+.cl-c:hover{background:rgba(0,245,255,0.1);box-shadow:0 0 25px rgba(0,245,255,0.2)}
+.cl-p{border:1px solid rgba(191,0,255,0.3);color:var(--purple);background:rgba(191,0,255,0.05)}
+.cl-p:hover{background:rgba(191,0,255,0.1);box-shadow:0 0 25px rgba(191,0,255,0.2)}
+.cl-g{border:1px solid rgba(0,255,136,0.3);color:var(--green);background:rgba(0,255,136,0.05)}
+.cl-g:hover{background:rgba(0,255,136,0.1);box-shadow:0 0 25px rgba(0,255,136,0.2)}
+
+/* FOOTER */
+footer{padding:30px;text-align:center;border-top:1px solid rgba(255,255,255,0.04);color:var(--muted);font-size:12px;font-family:var(--mono)}
+footer span{color:var(--cyan);font-family:var(--display);letter-spacing:2px;font-size:13px}
+
+/* ANIMATIONS */
+@keyframes fd{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .about-grid{grid-template-columns:1fr}
+  .pj-inner{grid-template-columns:1fr}
+  .pj-screen{display:none}
+  .db-grid{grid-template-columns:1fr}
+  nav{padding:14px 20px}
+  .navlinks{display:none}
+  .container{padding:0 20px}
+  .hero{padding:100px 20px 60px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#hero">PR.DEV</a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#dashboards">Dashboards</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Hire Me ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="badge">
+    <div class="dot-live"></div>
+    Open to Opportunities
+  </div>
+  <h1 class="hero-name">Payaswini Rauta</h1>
+  <p class="hero-role">AI &amp; Data Science Enthusiast &nbsp;·&nbsp; Full Stack Dev &nbsp;·&nbsp; Prompt Engineer</p>
+  <p class="hero-college">B.Tech CSE · Gandhi Academy of Technology and Engineering, Bhubaneswar</p>
+  <p class="hero-desc">
+    Building intelligent web applications powered by Python, JavaScript, and AI. Passionate about creating impactful products — from weather APIs to agricultural advisory systems — with clean code and modern design.
+  </p>
+  <div class="hero-btns">
+    <a class="btn-c" href="#projects">View Projects ↗</a>
+    <a class="btn-o" href="https://github.com/PayaswiniRauta" target="_blank" rel="noopener">GitHub Profile</a>
+  </div>
+  <div class="socials">
+    <a class="sc" href="https://github.com/PayaswiniRauta" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      github.com/PayaswiniRauta
+    </a>
+    <a class="sc" href="https://www.linkedin.com/in/payaswini-rauta-b69347361/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a class="sc" href="https://weather-api-wrapper-jwvx.onrender.com/" target="_blank" rel="noopener">🌐 Live Projects</a>
+  </div>
+  <div class="scroll-ind"><div class="sl"></div>SCROLL</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="stag">// 01 — About Me</div>
+      <h2 class="stitle">Who I Am</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm <strong>Payaswini Rauta</strong>, a B.Tech CSE student at Gandhi Academy of Technology and Engineering, Bhubaneswar — and a passionate <strong>AI &amp; Data Science Enthusiast</strong> who loves turning ideas into real products.</p>
+        <p>I work across the full stack — building REST APIs with Node.js and Python FastAPI, crafting clean frontends with HTML/CSS/JS, and creating powerful data dashboards in <strong>Power BI</strong>. I'm also diving deep into AI, prompt engineering, and ML-powered applications.</p>
+        <p>Beyond coding, I'm deeply curious about how AI can solve real-world problems — whether that's helping farmers get crop advice, detecting drone faults, or making weather data free for everyone.</p>
+        <div class="astats">
+          <div class="astat"><div class="asnum">24+</div><div class="aslabel">Repositories</div></div>
+          <div class="astat"><div class="asnum">5+</div><div class="aslabel">Live Projects</div></div>
+          <div class="astat"><div class="asnum">2</div><div class="aslabel">GitHub Achievements</div></div>
+          <div class="astat"><div class="asnum">13</div><div class="aslabel">PowerBI Report Pages</div></div>
+        </div>
+      </div>
+      <div class="avatar-wrap reveal">
+        <div class="avatar">
+          <div class="av-glow"></div>
+          <div class="av-init">PR</div>
+        </div>
+        <div class="fb fb1">⚡ AI Enthusiast</div>
+        <div class="fb fb2">✓ Open to Work</div>
+        <div class="fb fb3">📊 Data Science</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="sec" style="background:rgba(0,245,255,0.008)">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="stag">// 02 — Tech Stack</div>
+      <h2 class="stitle">Tools &amp; Technologies</h2>
+      <div class="sline"></div>
+    </div>
+
+    <p class="tc reveal">Languages</p>
+    <div class="tg reveal">
+      <div class="tc-card"><div class="tc-icon">🐍</div><div class="tc-name">Python</div></div>
+      <div class="tc-card"><div class="tc-icon">🟨</div><div class="tc-name">JavaScript</div></div>
+      <div class="tc-card"><div class="tc-icon">🌐</div><div class="tc-name">HTML5</div></div>
+      <div class="tc-card"><div class="tc-icon">🎨</div><div class="tc-name">CSS3</div></div>
+      <div class="tc-card"><div class="tc-icon">🗄️</div><div class="tc-name">SQL</div></div>
+    </div>
+
+    <p class="tc reveal">Backend &amp; APIs</p>
+    <div class="tg reveal">
+      <div class="tc-card"><div class="tc-icon">🟩</div><div class="tc-name">Node.js</div></div>
+      <div class="tc-card"><div class="tc-icon">⚡</div><div class="tc-name">Express.js</div></div>
+      <div class="tc-card"><div class="tc-icon">🚀</div><div class="tc-name">FastAPI</div></div>
+      <div class="tc-card"><div class="tc-icon">🔐</div><div class="tc-name">JWT Auth</div></div>
+      <div class="tc-card"><div class="tc-icon">🔴</div><div class="tc-name">Redis</div></div>
+      <div class="tc-card"><div class="tc-icon">🐳</div><div class="tc-name">Docker</div></div>
+    </div>
+
+    <p class="tc reveal">Database &amp; Data</p>
+    <div class="tg reveal">
+      <div class="tc-card"><div class="tc-icon">🪶</div><div class="tc-name">SQLite</div></div>
+      <div class="tc-card"><div class="tc-icon">📊</div><div class="tc-name">Power BI</div></div>
+      <div class="tc-card"><div class="tc-icon">📋</div><div class="tc-name">Excel / DAX</div></div>
+      <div class="tc-card"><div class="tc-icon">📈</div><div class="tc-name">Data Analysis</div></div>
+    </div>
+
+    <p class="tc reveal">AI &amp; Tools</p>
+    <div class="tg reveal">
+      <div class="tc-card"><div class="tc-icon">🤖</div><div class="tc-name">Gemini API</div></div>
+      <div class="tc-card"><div class="tc-icon">🧠</div><div class="tc-name">Prompt Eng.</div></div>
+      <div class="tc-card"><div class="tc-icon">🔬</div><div class="tc-name">ML / scikit</div></div>
+      <div class="tc-card"><div class="tc-icon">☁️</div><div class="tc-name">Render.com</div></div>
+      <div class="tc-card"><div class="tc-icon">🐙</div><div class="tc-name">Git / GitHub</div></div>
+      <div class="tc-card"><div class="tc-icon">📦</div><div class="tc-name">SheetJS / xlsx</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="stag">// 03 — Projects</div>
+      <h2 class="stitle">Featured Work</h2>
+      <div class="sline"></div>
+    </div>
+
+    <div class="pj-grid">
+
+      <!-- Weather API Wrapper -->
+      <div class="pj reveal">
+        <div class="nc nc-tl"></div><div class="nc nc-tr"></div>
+        <div class="nc nc-bl"></div><div class="nc nc-br"></div>
+        <div class="pj-inner">
+          <div class="pj-info">
+            <div>
+              <div class="pj-num">PROJECT 01 · LIVE DEPLOYED</div>
+              <div class="pj-name">Weather API Wrapper</div>
+              <div class="pj-desc">A lightweight REST API providing real-time weather data and 7-day forecasts for any city — completely free with no API key required. Powered by Open-Meteo with Redis caching for 30% faster repeat requests. Supports multi-city comparison in a single call and auto-deploys via GitHub CI/CD on Render.</div>
+              <div class="pj-tags">
+                <span class="ptag">Node.js</span><span class="ptag">Express.js</span>
+                <span class="ptag">Redis</span><span class="ptag">Open-Meteo API</span>
+                <span class="ptag">HTML/CSS/JS</span><span class="ptag">Render</span>
+              </div>
+            </div>
+            <div class="pj-links">
+              <a class="plink" href="https://weather-api-wrapper-jwvx.onrender.com/" target="_blank" rel="noopener">↗ Live Demo</a>
+              <a class="plink" href="https://github.com/payaswinirauta/weather-api-wrapper" target="_blank" rel="noopener">⌥ GitHub</a>
+            </div>
+          </div>
+          <div class="pj-screen">
+            <div class="mockup">
+              <div class="mbar"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div>
+                <span style="font-family:var(--mono);font-size:9px;color:rgba(0,245,255,0.35);margin-left:8px">weather-api · /weather?city=Bhubaneswar</span>
+              </div>
+              <div class="mbody">
+                <div class="mside">
+                  <div class="mr" style="height:9px;margin-bottom:7px;background:rgba(0,245,255,0.2)"></div>
+                  <div class="mr sm" style="margin-bottom:5px"></div>
+                  <div class="mr sm" style="margin-bottom:5px"></div>
+                  <div class="mr sm" style="margin-bottom:5px"></div>
+                  <div style="margin-top:8px;font-family:var(--mono);font-size:7px;color:rgba(0,255,136,0.5)">● CACHE HIT</div>
+                </div>
+                <div class="mmain">
+                  <div class="mr a"></div>
+                  <div style="display:flex;gap:5px;margin-bottom:5px">
+                    <div style="flex:1;height:35px;border-radius:6px;background:rgba(0,245,255,0.07);border:1px solid rgba(0,245,255,0.12);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:rgba(0,245,255,0.5)">28.4°C</div>
+                    <div style="flex:1;height:35px;border-radius:6px;background:rgba(191,0,255,0.07);border:1px solid rgba(191,0,255,0.12);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:rgba(191,0,255,0.5)">12km/h</div>
+                    <div style="flex:1;height:35px;border-radius:6px;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.12);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;color:rgba(0,255,136,0.5)">280ms</div>
+                  </div>
+                  <div class="mchart">
+                    <div class="bar" style="height:50%"></div>
+                    <div class="bar" style="height:65%"></div>
+                    <div class="bar" style="height:45%"></div>
+                    <div class="bar" style="height:80%"></div>
+                    <div class="bar" style="height:60%"></div>
+                    <div class="bar" style="height:75%"></div>
+                    <div class="bar" style="height:55%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agri Advisory -->
+      <div class="pj reveal">
+        <div class="nc nc-tl" style="border-color:var(--green)"></div>
+        <div class="nc nc-tr" style="border-color:var(--green)"></div>
+        <div class="nc nc-bl" style="border-color:var(--green)"></div>
+        <div class="nc nc-br" style="border-color:var(--green)"></div>
+        <div class="pj-inner" style="border:none">
+          <div class="pj-info">
+            <div>
+              <div class="pj-num" style="color:var(--green)">PROJECT 02 · LIVE DEPLOYED</div>
+              <div class="pj-name">Agri-Advisory System</div>
+              <div class="pj-desc">A full-stack agricultural advisory platform helping farmers get crop recommendations, weather-based farming tips, and soil management advice. Built with a Python FastAPI backend and a modern HTML/CSS/JS frontend, containerized with Docker Compose for production readiness.</div>
+              <div class="pj-tags">
+                <span class="ptag" style="color:var(--green);border-color:rgba(0,255,136,0.3)">Python</span>
+                <span class="ptag" style="color:var(--green);border-color:rgba(0,255,136,0.3)">FastAPI</span>
+                <span class="ptag" style="color:var(--green);border-color:rgba(0,255,136,0.3)">HTML/CSS/JS</span>
+                <span class="ptag" style="color:var(--green);border-color:rgba(0,255,136,0.3)">Docker</span>
+                <span class="ptag" style="color:var(--green);border-color:rgba(0,255,136,0.3)">Render</span>
+              </div>
+            </div>
+            <div class="pj-links">
+              <a class="plink" href="https://agri-advisory.onrender.com/" target="_blank" rel="noopener">↗ Live Demo</a>
+              <a class="plink" href="https://github.com/payaswinirauta/Agri-Advisory" target="_blank" rel="noopener">⌥ GitHub</a>
+            </div>
+          </div>
+          <div class="pj-screen" style="background:linear-gradient(135deg,rgba(0,255,136,0.04),rgba(0,0,0,0.2))">
+            <div class="mockup" style="border-color:rgba(0,255,136,0.15)">
+              <div class="mbar"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div>
+                <span style="font-family:var(--mono);font-size:9px;color:rgba(0,255,136,0.35);margin-left:8px">agri-advisory.onrender.com</span>
+              </div>
+              <div class="mbody" style="flex-direction:column;gap:7px">
+                <div style="height:28px;border-radius:6px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.15);display:flex;align-items:center;padding:0 10px;gap:8px">
+                  <span style="font-family:var(--mono);font-size:8px;color:rgba(0,255,136,0.5)">🌾 Crop Recommendation Engine</span>
+                </div>
+                <div style="display:flex;gap:6px;flex:1">
+                  <div style="flex:1;border-radius:6px;background:rgba(0,255,136,0.04);padding:7px">
+                    <div style="height:7px;border-radius:3px;background:rgba(0,255,136,0.2);margin-bottom:5px"></div>
+                    <div style="height:7px;border-radius:3px;background:rgba(255,255,255,0.06);margin-bottom:5px;width:70%"></div>
+                    <div style="height:7px;border-radius:3px;background:rgba(255,255,255,0.06);margin-bottom:5px;width:85%"></div>
+                    <div style="height:20px;border-radius:5px;background:rgba(0,255,136,0.15);margin-top:10px;display:flex;align-items:center;justify-content:center">
+                      <span style="font-family:var(--mono);font-size:7px;color:rgba(0,255,136,0.6)">GET ADVICE →</span>
+                    </div>
+                  </div>
+                  <div style="width:45%;border-radius:6px;background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.1);padding:7px">
+                    <div style="font-family:var(--mono);font-size:7px;color:rgba(0,255,136,0.5);margin-bottom:5px">Recommended:</div>
+                    <div style="font-family:var(--mono);font-size:8px;color:rgba(0,255,136,0.7)">🌾 Rice</div>
+                    <div style="font-family:var(--mono);font-size:8px;color:rgba(0,255,136,0.5);margin-top:3px">🌽 Maize</div>
+                    <div style="font-family:var(--mono);font-size:8px;color:rgba(0,255,136,0.4);margin-top:3px">🫘 Soybean</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hostel Mess -->
+      <div class="pj reveal">
+        <div class="nc nc-tl" style="border-color:var(--purple)"></div>
+        <div class="nc nc-tr" style="border-color:var(--purple)"></div>
+        <div class="nc nc-bl" style="border-color:var(--purple)"></div>
+        <div class="nc nc-br" style="border-color:var(--purple)"></div>
+        <div class="pj-inner">
+          <div class="pj-info">
+            <div>
+              <div class="pj-num" style="color:var(--purple)">PROJECT 03 · FULL STACK</div>
+              <div class="pj-name">Hostel Mess Management System</div>
+              <div class="pj-desc">A complete full-stack web application for managing student hostels — room allocation, mess fee tracking, JWT auth with 8-hour sessions, live dashboard stats, Excel export (4-sheet report), and a REST API with 13 endpoints. Uses SQLite via sql.js (zero-install), auto-seeded with 15 rooms on first run.</div>
+              <div class="pj-tags">
+                <span class="ptag" style="color:var(--purple);border-color:rgba(191,0,255,0.3)">Node.js</span>
+                <span class="ptag" style="color:var(--purple);border-color:rgba(191,0,255,0.3)">Express.js</span>
+                <span class="ptag" style="color:var(--purple);border-color:rgba(191,0,255,0.3)">SQLite / sql.js</span>
+                <span class="ptag" style="color:var(--purple);border-color:rgba(191,0,255,0.3)">JWT Auth</span>
+                <span class="ptag" style="color:var(--purple);border-color:rgba(191,0,255,0.3)">SheetJS</span>
+                <span class="ptag" style="color:var(--purple);border-color:rgba(191,0,255,0.3)">HTML/CSS/JS</span>
+              </div>
+            </div>
+            <div class="pj-links">
+              <a class="plink" href="https://github.com/payaswinirauta/hostel-messs" target="_blank" rel="noopener">⌥ GitHub</a>
+            </div>
+          </div>
+          <div class="pj-screen" style="background:linear-gradient(135deg,rgba(191,0,255,0.04),rgba(0,0,0,0.2))">
+            <div class="mockup" style="border-color:rgba(191,0,255,0.15);box-shadow:0 0 50px rgba(191,0,255,0.08)">
+              <div class="mbar"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div>
+              <div class="mbody">
+                <div class="mside" style="background:rgba(191,0,255,0.04)">
+                  <div class="mr" style="height:9px;margin-bottom:7px;background:rgba(191,0,255,0.25)"></div>
+                  <div class="mr sm" style="margin-bottom:5px;background:rgba(191,0,255,0.1)"></div>
+                  <div class="mr sm" style="margin-bottom:5px"></div>
+                  <div class="mr sm" style="margin-bottom:5px"></div>
+                  <div class="mr sm"></div>
+                </div>
+                <div class="mmain">
+                  <div class="mr" style="background:rgba(191,0,255,0.2);width:60%"></div>
+                  <div style="display:flex;gap:5px;margin-bottom:5px">
+                    <div style="flex:1;height:30px;border-radius:5px;background:rgba(191,0,255,0.07);border:1px solid rgba(191,0,255,0.15);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:rgba(191,0,255,0.5)">Students: 42</div>
+                    <div style="flex:1;height:30px;border-radius:5px;background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.12);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;color:rgba(0,255,136,0.5)">Paid: 38</div>
+                  </div>
+                  <div class="mchart" style="background:linear-gradient(180deg,rgba(191,0,255,0.07),rgba(191,0,255,0.015))">
+                    <div class="bar" style="height:55%;background:rgba(191,0,255,0.35)"></div>
+                    <div class="bar" style="height:80%;background:rgba(191,0,255,0.35)"></div>
+                    <div class="bar" style="height:45%;background:rgba(191,0,255,0.35)"></div>
+                    <div class="bar" style="height:90%;background:rgba(191,0,255,0.35)"></div>
+                    <div class="bar" style="height:65%;background:rgba(191,0,255,0.35)"></div>
+                    <div class="bar" style="height:70%;background:rgba(191,0,255,0.35)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UAV Fault Detection (from popular repos) -->
+      <div class="pj reveal">
+        <div class="nc nc-tl" style="border-color:var(--pink)"></div>
+        <div class="nc nc-tr" style="border-color:var(--pink)"></div>
+        <div class="nc nc-bl" style="border-color:var(--pink)"></div>
+        <div class="nc nc-br" style="border-color:var(--pink)"></div>
+        <div class="pj-inner">
+          <div class="pj-info">
+            <div>
+              <div class="pj-num" style="color:var(--pink)">PROJECT 04 · AI / ML · ⭐ 1 STAR</div>
+              <div class="pj-name">UAV Fault Detection System</div>
+              <div class="pj-desc">An ML-powered UAV (drone) fault detection system trained on sensor data — motor RPM, gyroscope, and accelerometer readings. FastAPI backend serves predictions via REST API. The frontend features floating drone animations and responsive real-time diagnostic results.</div>
+              <div class="pj-tags">
+                <span class="ptag" style="color:var(--pink);border-color:rgba(255,0,128,0.3)">Python</span>
+                <span class="ptag" style="color:var(--pink);border-color:rgba(255,0,128,0.3)">FastAPI</span>
+                <span class="ptag" style="color:var(--pink);border-color:rgba(255,0,128,0.3)">ML Model</span>
+                <span class="ptag" style="color:var(--pink);border-color:rgba(255,0,128,0.3)">HTML/CSS/JS</span>
+                <span class="ptag" style="color:var(--pink);border-color:rgba(255,0,128,0.3)">scikit-learn</span>
+              </div>
+            </div>
+            <div class="pj-links">
+              <a class="plink" href="https://github.com/payaswinirauta/uav-fault-detection" target="_blank" rel="noopener">⌥ GitHub</a>
+            </div>
+          </div>
+          <div class="pj-screen" style="background:linear-gradient(135deg,rgba(255,0,128,0.04),rgba(0,0,0,0.25))">
+            <div class="mockup" style="border-color:rgba(255,0,128,0.15);box-shadow:0 0 50px rgba(255,0,128,0.06)">
+              <div class="mbar"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div>
+                <span style="font-family:var(--mono);font-size:9px;color:rgba(255,0,128,0.35);margin-left:8px">UAV Diagnostics</span>
+              </div>
+              <div style="flex:1;padding:10px;font-family:var(--mono);font-size:8px;display:flex;flex-direction:column;gap:5px">
+                <div style="color:rgba(255,0,128,0.4)">🚁 Drone Sensor Input</div>
+                <div style="display:flex;gap:4px">
+                  <div style="flex:1;height:20px;border-radius:4px;background:rgba(255,0,128,0.06);border:1px solid rgba(255,0,128,0.15);display:flex;align-items:center;justify-content:center;font-size:7px;color:rgba(255,0,128,0.5)">RPM: 4200</div>
+                  <div style="flex:1;height:20px;border-radius:4px;background:rgba(255,0,128,0.06);border:1px solid rgba(255,0,128,0.15);display:flex;align-items:center;justify-content:center;font-size:7px;color:rgba(255,0,128,0.5)">Gyro: 0.3</div>
+                </div>
+                <div style="flex:1;border-radius:6px;background:rgba(255,0,128,0.03);border:1px solid rgba(255,0,128,0.1);padding:8px">
+                  <div style="color:rgba(0,255,136,0.6);margin-bottom:4px">✓ Prediction:</div>
+                  <div style="color:rgba(0,255,136,0.8);font-size:10px">NORMAL OPERATION</div>
+                  <div style="color:rgba(255,255,255,0.2);margin-top:4px;font-size:7px">Confidence: 96.3%</div>
+                </div>
+                <div style="height:12px;border-radius:3px;background:linear-gradient(90deg,rgba(0,255,136,0.4),rgba(0,255,136,0.1));border-radius:10px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section id="dashboards" class="sec" style="background:rgba(255,183,0,0.008)">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="stag">// 04 — Data Dashboards</div>
+      <h2 class="stitle">Power BI Analytics</h2>
+      <div class="sline" style="background:linear-gradient(90deg,var(--amber),var(--purple))"></div>
+    </div>
+    <div class="db-grid">
+
+      <!-- Student Performance -->
+      <div class="db-card reveal">
+        <div class="db-screen">
+          <div class="pbi-mock">
+            <div class="pbi-top">
+              <div class="d dy" style="width:6px;height:6px"></div>
+              <span class="pbi-title-text">STUDENT PERFORMANCE ANALYSIS · POWER BI</span>
+            </div>
+            <div class="pbi-body">
+              <div class="pbi-left">
+                <div class="pbi-row"></div>
+                <div class="pbi-row g"></div>
+                <div class="pbi-row"></div>
+                <div class="pbi-chart">
+                  <div class="pbi-bar" style="height:60%"></div>
+                  <div class="pbi-bar" style="height:85%"></div>
+                  <div class="pbi-bar" style="height:45%"></div>
+                  <div class="pbi-bar" style="height:95%"></div>
+                  <div class="pbi-bar" style="height:70%"></div>
+                  <div class="pbi-bar" style="height:55%"></div>
+                </div>
+              </div>
+              <div class="pbi-right">
+                <div class="pbi-donut"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="db-info">
+          <div class="db-title">Student Performance Analysis</div>
+          <div class="db-desc">My first Power BI project — comprehensive student performance analysis with data cleaning, data modeling, custom DAX measures, and 13 interactive report pages covering grades, attendance, subject-wise breakdowns, and trend analysis.</div>
+          <div class="db-tags">
+            <span class="dbtag">Power BI</span>
+            <span class="dbtag">DAX</span>
+            <span class="dbtag">Data Modeling</span>
+            <span class="dbtag">13 Report Pages</span>
+          </div>
+          <a class="db-link" href="https://github.com/payaswinirauta/PowerBI-Student-Performance-Analysis" target="_blank" rel="noopener">⌥ View on GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- IPL Dashboard -->
+      <div class="db-card reveal">
+        <div class="db-screen" style="background:linear-gradient(135deg,rgba(255,65,0,0.08),rgba(255,183,0,0.04))">
+          <div class="pbi-mock" style="border-color:rgba(255,65,0,0.2)">
+            <div class="pbi-top" style="background:rgba(255,65,0,0.1);border-color:rgba(255,65,0,0.15)">
+              <div class="d dr" style="width:6px;height:6px"></div>
+              <span class="pbi-title-text" style="color:rgba(255,100,0,0.5)">IPL MATCH ANALYSIS DASHBOARD</span>
+            </div>
+            <div class="pbi-body">
+              <div class="pbi-left">
+                <div class="pbi-row" style="background:rgba(255,65,0,0.15)"></div>
+                <div class="pbi-row" style="background:rgba(255,183,0,0.12);width:75%"></div>
+                <div class="pbi-chart" style="background:linear-gradient(180deg,rgba(255,65,0,0.08),rgba(255,65,0,0.02))">
+                  <div class="pbi-bar" style="height:70%;background:rgba(255,65,0,0.4)"></div>
+                  <div class="pbi-bar" style="height:50%;background:rgba(255,183,0,0.4)"></div>
+                  <div class="pbi-bar" style="height:90%;background:rgba(255,65,0,0.4)"></div>
+                  <div class="pbi-bar" style="height:40%;background:rgba(255,183,0,0.4)"></div>
+                  <div class="pbi-bar" style="height:75%;background:rgba(255,65,0,0.4)"></div>
+                  <div class="pbi-bar" style="height:60%;background:rgba(255,183,0,0.4)"></div>
+                </div>
+              </div>
+              <div class="pbi-right">
+                <div class="pbi-donut" style="border-top-color:rgba(255,65,0,0.6);border-right-color:rgba(255,183,0,0.5);border-bottom-color:rgba(0,245,255,0.4)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="db-info">
+          <div class="db-title">IPL Match Analysis Dashboard</div>
+          <div class="db-desc">An interactive Power BI dashboard analyzing IPL cricket match data — team performance trends, player statistics, venue analysis, season-wise win rates, and match outcome predictions. Shared on LinkedIn showcasing data storytelling skills.</div>
+          <div class="db-tags">
+            <span class="dbtag" style="color:rgba(255,100,0,0.8);border-color:rgba(255,65,0,0.3)">Power BI</span>
+            <span class="dbtag" style="color:rgba(255,100,0,0.8);border-color:rgba(255,65,0,0.3)">DAX</span>
+            <span class="dbtag" style="color:rgba(255,100,0,0.8);border-color:rgba(255,65,0,0.3)">Sports Analytics</span>
+            <span class="dbtag" style="color:rgba(255,100,0,0.8);border-color:rgba(255,65,0,0.3)">Data Viz</span>
+          </div>
+          <a class="db-link" href="https://www.linkedin.com/in/payaswini-rauta-b69347361/" target="_blank" rel="noopener" style="color:rgba(255,100,0,0.8)">⬡ View on LinkedIn ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MORE PROJECTS -->
+<section class="sec" style="padding-top:20px">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="stag">// 05 — More Builds</div>
+      <h2 class="stitle">Other Projects</h2>
+      <div class="sline"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+
+      <div class="pj reveal" style="border-radius:14px">
+        <div class="pj-info" style="padding:28px">
+          <div>
+            <div class="pj-num">AI PROJECT</div>
+            <div class="pj-name" style="font-size:17px">SoulSync AI</div>
+            <div class="pj-desc" style="font-size:13px">Multilingual AI-powered emotional support chatbot (Gemini/ChatGPT-ready) — built using a backend-free frontend stack. Provides empathetic conversational support in multiple languages.</div>
+            <div class="pj-tags">
+              <span class="ptag">Python</span><span class="ptag">Gemini API</span><span class="ptag">HTML/CSS/JS</span>
+            </div>
+          </div>
+          <div class="pj-links" style="margin-top:16px">
+            <a class="plink" href="https://github.com/payaswinirauta/SoulSyncAI" target="_blank" rel="noopener">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pj reveal" style="border-radius:14px">
+        <div class="pj-info" style="padding:28px">
+          <div>
+            <div class="pj-num">UI PROJECT</div>
+            <div class="pj-name" style="font-size:17px">Pynarii — Smart Shopping UI</div>
+            <div class="pj-desc" style="font-size:13px">Smart Shopping UI with an integrated AI chatbot and product filters. Features a modern product browsing experience, AI-powered assistant, and real-time search functionality.</div>
+            <div class="pj-tags">
+              <span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">JavaScript</span><span class="ptag">AI Chatbot</span>
+            </div>
+          </div>
+          <div class="pj-links" style="margin-top:16px">
+            <a class="plink" href="https://github.com/payaswinirauta/pynarii" target="_blank" rel="noopener">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="container">
+    <div class="sh reveal">
+      <div class="stag">// 06 — Contact</div>
+      <h2 class="stitle">Let's Connect</h2>
+      <div class="sline"></div>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-card">
+        <div class="cc">
+          <h3 style="font-family:var(--display);font-size:26px;margin-bottom:14px">Open to Opportunities</h3>
+          <p class="contact-sub">I'm actively looking for internships and entry-level roles in full stack development, data science, and AI engineering. Whether you have a project, opportunity, or just want to chat — my inbox is always open!</p>
+          <div class="clinks">
+            <a class="cl cl-p" href="https://www.linkedin.com/in/payaswini-rauta-b69347361/" target="_blank" rel="noopener">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+            <a class="cl cl-c" href="https://github.com/PayaswiniRauta" target="_blank" rel="noopener">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a class="cl cl-g" href="https://weather-api-wrapper-jwvx.onrender.com/" target="_blank" rel="noopener">
+              🌐 Live Projects
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>PAYASWINI RAUTA</span> &nbsp;·&nbsp; AI &amp; Data Science Enthusiast &nbsp;·&nbsp; Bhubaneswar, Odisha &nbsp;·&nbsp; 2025
+</footer>
+
+<script>
+// Smooth nav
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
